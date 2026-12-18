@@ -52,3 +52,6 @@ The guide now includes an interactive ATSEP engineering calculations workshop co
 - Includes a networking diagram, ATC-flavoured examples, nine knowledge-check questions and practical safety boundaries.
 
 All addresses and evidence are fictional. Use packet capture and diagnostic tools only in an isolated training lab or with explicit authorisation; this guide is not an operational network procedure. The guide now contains 41 learning sections (including supplementary workshops and foundations; not 41 official course modules).
+
+## Navigation update
+The learning guide now uses a course-portal navigation layout with collapsible groups for the official COM course areas and supplementary engineering workshops. It includes full-content search (including lesson text and objectives), expand/collapse controls, a dashboard with progress, a continue-learning shortcut, visited-module indicators, and a mobile slide-out course menu. Progress and the last-opened module are stored locally in the browser when local storage is available.

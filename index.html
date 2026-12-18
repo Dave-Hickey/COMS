@@ -31,8 +31,23 @@ button{font:inherit;cursor:pointer}.reveal,.primary{border:1px solid #b8c8e3;bac
 .tag{display:inline-block;background:#edf1f7;border-radius:20px;padding:3px 9px;font-size:.8rem;color:#42516a}
 footer{max-width:1200px;margin:0 auto;padding:0 16px 35px;color:var(--muted);font-size:.9rem}
 .hidden{display:none!important}
-@media(max-width:850px){.shell{grid-template-columns:1fr}nav{position:static;max-height:none}#moduleNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.navitem{font-size:.9rem}}
-@media(max-width:480px){#moduleNav{grid-template-columns:1fr}.panel{padding:17px}}
+/* Training-portal navigation */
+.shell{max-width:1440px;grid-template-columns:292px minmax(0,1fr);gap:24px}
+nav{background:#102746;color:#eef4ff;border:0;border-radius:16px;padding:17px;top:12px;box-shadow:0 8px 24px rgba(16,39,70,.12)}
+nav h2{color:#fff;font-size:1.05rem}nav .muted{color:#b9c9df}nav #search{background:#fff;color:#17243a;border:0}
+nav .progress{background:#405774}nav .progress span{background:#75b5ff}
+.navgroup{margin:13px 0;border-top:1px solid #344d6c;padding-top:10px}
+.navgroup summary{cursor:pointer;list-style:none;color:#d9e8fb;font-weight:750;font-size:.82rem;letter-spacing:.025em;padding:5px 2px;display:flex;justify-content:space-between;gap:8px}
+.navgroup summary::-webkit-details-marker{display:none}.navgroup summary:after{content:'＋';color:#9fc6ff}.navgroup[open] summary:after{content:'−'}
+.navitem{color:#eaf1fb;padding:8px 9px;font-size:.88rem;line-height:1.35;border-radius:8px}
+.navitem:hover,.navitem.active{background:#24466f;color:#fff}.navitem small{color:#b4c7df;font-size:.75rem}
+.navitem.visited:after{content:' ✓';color:#8ce0b7;font-weight:800}
+.navtools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.navtools button{background:#24466f;color:#fff;border:1px solid #456486;border-radius:8px;padding:6px 9px;font-size:.82rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.topbar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;color:var(--blue);font-weight:700}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}.dash-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.dash-card strong{display:block;font-size:1.45rem;color:var(--blue)}.dash-card span{font-size:.85rem;color:var(--muted)}
+@media(max-width:850px){.shell{grid-template-columns:1fr}nav{position:fixed;z-index:20;left:12px;right:12px;top:12px;bottom:12px;max-height:none;overflow:auto;transform:translateX(calc(-100% - 24px));transition:transform .22s ease}nav.mobile-open{transform:translateX(0)}.navitem{font-size:.9rem}.topbar{position:sticky;top:0;background:var(--paper);z-index:5;padding:7px 0}}
+@media(min-width:851px){#menuBtn{display:none}}
+@media(max-width:480px){.panel{padding:17px}}
 
 .figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin:14px 0 22px}
 .tech-figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;box-shadow:0 2px 8px rgba(20,40,70,.04)}
@@ -49,9 +64,9 @@ footer{max-width:1200px;margin:0 auto;padding:0 16px 35px;color:var(--muted);fon
 <header><div class="wrap"><div class="kicker" style="color:#a9c8ff">ATSEP Level B · Communications (COM)</div>
 <h1>Beginner Learning Guide</h1><p>A beginner-first handbook covering the official COM course activities plus engineering foundations, Linux, practical labs, troubleshooting and safety. Built around the supplied course study guide, with additional explanations clearly identified.</p></div></header>
 <div class="shell">
-<nav><h2>Find a module</h2><input id="search" type="search" placeholder="Search modules or topics…" aria-label="Search modules"><div class="progress"><span id="progressBar"></span></div><p class="muted" id="progressText" style="font-size:.8rem">0 of 41 learning sections visited</p><div id="moduleNav"></div></nav>
-<main>
-<section class="panel" id="welcome"><div class="kicker">How to use this guide</div><h2>Learn the system before memorising the facts</h2>
+<nav id="sideNav"><h2>Learning navigation</h2><input id="search" type="search" placeholder="Search modules and topics…" aria-label="Search all learning content"><div class="progress"><span id="progressBar"></span></div><p class="muted" id="progressText" style="font-size:.8rem">0 learning sections visited</p><div class="navtools"><button id="expandNav" type="button">Expand all</button><button id="collapseNav" type="button">Collapse all</button><button id="clearSearch" type="button">Clear search</button></div><div id="moduleNav"></div></nav>
+<main><div class="topbar"><button id="menuBtn" type="button" aria-controls="sideNav" aria-expanded="false">☰ Course menu</button><button id="homeBtn" type="button">⌂ Dashboard</button></div>
+<section class="panel" id="welcome"><div class="kicker">How to use this guide</div><h2>Learn the system before memorising the facts</h2><div class="dashboard-grid"><div class="dash-card"><strong id="dashProgress">0%</strong><span>Learning sections visited</span></div><div class="dash-card"><strong id="dashOfficial">29</strong><span>Official course activities</span></div><div class="dash-card"><strong id="dashExtra">—</strong><span>Supplementary learning sections</span></div></div><div class="callout good" id="continueCard"><strong>Continue learning</strong><p id="continueText">Choose a module from the course navigation to begin.</p><button class="primary" id="continueBtn" type="button" disabled>Continue</button></div>
 <p>Start with the module that matches your current lesson. Read the explanation, trace the diagram, work through the example, then try the questions before revealing the answers.</p>
 <div class="callout"><strong>Source discipline:</strong> “Course fact” content follows the supplied <em>ATSEP Qualification COM – Final Test Study Guide</em>. Plain-English explanations, analogies and troubleshooting examples are additional teaching material. They are not official exam questions or a substitute for controlled procedures.</div>
 <ul><li><strong>Beginner Explanation:</strong> extra explanation to make the course concept understandable.</li><li><strong>Course fact:</strong> a value, term or statement reported in the supplied guide.</li><li><strong>CHECK / source gap:</strong> the course guide does not give enough information for a definitive answer.</li></ul>
@@ -100,25 +115,42 @@ const scenarios = {"101": ["Weak or distorted air-ground audio", "Several pilots
 
 const visited = new Set();
 const nav = document.getElementById('moduleNav');
+const sideNav = document.getElementById('sideNav');
+const menuBtn = document.getElementById('menuBtn');
 const content = document.getElementById('content');
 const welcome = document.getElementById('welcome');
 const search = document.getElementById('search');
 let active = null;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const officialIds=new Set(['101','102','103','104','105','106','107','108','109','110','112','113','114','115','116','117','118','119','120','121','410']);
+const courseGroups=[
+ ['01 · Voice communications',m=>['101','102','103','104','105','106','107','108','109','110'].includes(m.id)],
+ ['02 · Data communications',m=>['112','113','114','115','116','117','118'].includes(m.id)],
+ ['03 · Transmission paths',m=>['119','120'].includes(m.id)],
+ ['04 · Recording systems',m=>m.id==='121'],
+ ['05 · Operating systems',m=>m.id==='410'],
+ ['06 · Practical laboratories',m=>/lab/i.test(m.title+' '+m.area)],
+ ['07 · Reviews and exam preparation',m=>/review|exam|introduction/i.test(m.title+' '+m.area)],
+ ['08 · Engineering foundations & workshops',m=>!officialIds.has(m.id)&&!/lab|review|exam|introduction/i.test(m.title+' '+m.area)]
+];
+function matches(m,filter){if(!filter)return true;const hay=[m.id,m.title,m.area,m.intro,...(m.objectives||[]),...(m.lessons||[]).flat()].join(' ').toLowerCase();return hay.includes(filter.toLowerCase());}
 function refreshNav(filter=''){
- nav.innerHTML='';
- modules.filter(m=>(m.id+' '+m.title+' '+m.area+' '+m.intro).toLowerCase().includes(filter.toLowerCase())).forEach(m=>{
-  const b=document.createElement('button');b.className='navitem'+(active===m.id?' active':'');
-  b.innerHTML='<strong>'+m.id+'</strong> · '+esc(m.title)+'<br><small>'+esc(m.area)+'</small>';
-  b.onclick=()=>show(m.id);nav.appendChild(b);
+ nav.innerHTML='';let found=0;
+ courseGroups.forEach(([label,test],idx)=>{const items=modules.filter(m=>test(m)&&matches(m,filter));if(!items.length)return;found+=items.length;
+  const d=document.createElement('details');d.className='navgroup';d.open=!!filter||idx===0;
+  const sum=document.createElement('summary');sum.textContent=label+' · '+items.length;d.appendChild(sum);
+  items.forEach(m=>{const b=document.createElement('button');b.className='navitem'+(active===m.id?' active':'')+(visited.has(m.id)?' visited':'');b.innerHTML='<strong>'+esc(m.id)+'</strong> · '+esc(m.title)+'<br><small>'+(officialIds.has(m.id)?'Official course':'Supplementary learning')+'</small>';b.onclick=()=>{show(m.id);closeMobileNav();};d.appendChild(b);});nav.appendChild(d);
  });
+ if(!found)nav.innerHTML='<p class="muted">No matching modules or topics. Try another search.</p>';
 }
+function closeMobileNav(){if(window.innerWidth<=850){sideNav.classList.remove('mobile-open');menuBtn.setAttribute('aria-expanded','false');}}
+
 function updateProgress(){
  document.getElementById('progressBar').style.width=(visited.size/modules.length*100)+'%';
- document.getElementById('progressText').textContent=visited.size+' of '+modules.length+' learning sections visited';
+ document.getElementById('progressText').textContent=visited.size+' of '+modules.length+' learning sections visited';const pct=Math.round(visited.size/modules.length*100);const dp=document.getElementById('dashProgress');if(dp)dp.textContent=pct+'%';const de=document.getElementById('dashExtra');if(de)de.textContent=modules.filter(m=>!officialIds.has(m.id)).length;try{localStorage.setItem('atsepComVisited',JSON.stringify([...visited]));}catch(e){}
 }
 function show(id){
- const m=modules.find(x=>x.id===id);if(!m)return;active=id;visited.add(id);
+ const m=modules.find(x=>x.id===id);if(!m)return;active=id;visited.add(id);try{localStorage.setItem('atsepComLast',id);}catch(e){}
  welcome.classList.add('hidden');content.classList.remove('hidden');
  refreshNav(search.value);updateProgress();
  let out='<div class="kicker">Module '+m.id+' · '+esc(m.area)+'</div><h2>'+esc(m.title)+'</h2><p>'+esc(m.intro)+'</p>';
@@ -176,5 +208,12 @@ function show(id){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 search.addEventListener('input',()=>refreshNav(search.value));
+document.getElementById('expandNav').onclick=()=>document.querySelectorAll('.navgroup').forEach(x=>x.open=true);
+document.getElementById('collapseNav').onclick=()=>document.querySelectorAll('.navgroup').forEach(x=>x.open=false);
+document.getElementById('clearSearch').onclick=()=>{search.value='';refreshNav();search.focus();};
+document.getElementById('homeBtn').onclick=()=>{active=null;welcome.classList.remove('hidden');content.classList.add('hidden');refreshNav(search.value);closeMobileNav();window.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('menuBtn').onclick=()=>{const open=sideNav.classList.toggle('mobile-open');menuBtn.setAttribute('aria-expanded',String(open));};
+try{const saved=JSON.parse(localStorage.getItem('atsepComVisited')||'[]');saved.forEach(id=>{if(modules.some(m=>m.id===id))visited.add(id);});}catch(e){}
 refreshNav();updateProgress();
+try{const last=localStorage.getItem('atsepComLast');if(last&&modules.some(m=>m.id===last)){document.getElementById('continueText').textContent='Your last module was '+last+' — '+modules.find(m=>m.id===last).title+'.';const cb=document.getElementById('continueBtn');cb.disabled=false;cb.onclick=()=>show(last);}}catch(e){}
 </script></body></html>
